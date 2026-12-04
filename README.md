@@ -73,8 +73,8 @@ Antes de começar, certifica-te de que tens instalado:
 ### 1. Clonar o repositório
 
 ```bash
-git clone <url-do-repositório>
-cd gestaorh
+git clone https://github.com/VictorTavares1/gest-orh.git
+cd gest-orh
 ```
 
 ### 2. Configurar o Backend
@@ -92,7 +92,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Edita o ficheiro `.env` com as credenciais da tua base de dados (ver [Variáveis de Ambiente](#variáveis-de-ambiente)).
+Edita o ficheiro `.env` com as credenciais da tua base de dados e do utilizador administrador (ver [Variáveis de Ambiente](#variáveis-de-ambiente)).
 
 ```bash
 # Criar a base de dados no MySQL
@@ -104,7 +104,7 @@ mysql -u root gestao_rh < database/sql/schema_negocio.sql
 # Executar as migrations do Laravel (Sanctum, Permissions, Cache, Jobs, Sessions)
 php artisan migrate
 
-# Popular a base de dados com dados de referência e utilizador administrador
+# Popular a base de dados com dados de referência e o utilizador administrador
 php artisan db:seed
 ```
 
@@ -135,13 +135,13 @@ ng serve
 
 > O frontend está configurado com um proxy que redireciona `/api/*` para `http://127.0.0.1:8000`, pelo que não é necessária qualquer configuração adicional de CORS em desenvolvimento.
 
-### Credenciais padrão (após seed)
+### Utilizador administrador
 
-| Campo | Valor |
-|---|---|
-| Email | `admin@gestaorh.pt` |
-| Password | `password` |
-| Perfil | Diretora Executiva |
+O `db:seed` cria um utilizador com o perfil **Diretora Executiva**, usando o email e a palavra-passe definidos em `ADMIN_EMAIL` e `ADMIN_PASSWORD` no `.env`.
+
+Se `ADMIN_PASSWORD` ficar vazio, é gerada uma palavra-passe aleatória, mostrada **uma única vez** no terminal. O repositório não contém credenciais.
+
+> Em produção, define uma palavra-passe forte e única e não reutilizes a de desenvolvimento.
 
 ---
 
@@ -151,11 +151,10 @@ Ficheiro: `backend/.env`
 
 ```dotenv
 APP_NAME="Gestão RH"
-APP_ENV=local
+APP_ENV=local                   # Em produção: production
 APP_KEY=                        # Gerado por: php artisan key:generate
-APP_DEBUG=true
+APP_DEBUG=true                  # Em produção: false
 APP_URL=http://localhost:8000
-APP_TIMEZONE=Europe/Lisbon
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -163,6 +162,9 @@ DB_PORT=3306
 DB_DATABASE=gestao_rh
 DB_USERNAME=root
 DB_PASSWORD=                    # Password do teu MySQL
+
+ADMIN_EMAIL=admin@gestaorh.pt   # Email do utilizador administrador
+ADMIN_PASSWORD=                 # Vazio: é gerada uma palavra-passe aleatória
 
 SESSION_DRIVER=database
 CACHE_STORE=database
